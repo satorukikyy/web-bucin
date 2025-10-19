@@ -1,0 +1,202 @@
+/* Reset dasar & background animasi */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #eee;
+    overflow: hidden; /* Mencegah scrollbar aneh */
+    min-height: 100vh; /* Perbaikan layar putih */
+    
+    /* THE ANIMATED GRADIENT BACKGROUND */
+    background: linear-gradient(-45deg, #0b021a, #2a0a4a, #5a1a8a, #3a0d52);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+/* Keyframes untuk animasi background */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Styling per-layar (screen) */
+.screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px); /* Mulai dari bawah */
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    z-index: 10; /* Pastikan layar di atas animasi hati */
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.screen.exiting {
+    opacity: 0;
+    transform: translateY(-30px); /* Pergi ke atas */
+}
+
+.wrapper {
+    max-width: 650px;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 5rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #ccc;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"] {
+    font-family: 'Inter', sans-serif;
+    background: rgba(255, 255, 255, 0.1); /* Transparan */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]::placeholder {
+    color: #aaa;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+button {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+    background: #fff;
+    color: #111;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #eee;
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* --- ANIMASI PESAN (Staggered Fade-in) --- */
+#message-content p {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInP 0.6s ease forwards;
+}
+
+.highlight {
+    color: #fff;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+/* Atur delay untuk setiap paragraf (ini kuncinya) */
+#message-content p:nth-child(1) { animation-delay: 0.5s; }
+#message-content p:nth-child(2) { animation-delay: 1.5s; }
+#message-content p:nth-child(3) { animation-delay: 2.5s; }
+#message-content p:nth-child(4) { animation-delay: 4.5s; }
+#message-content p:nth-child(5) { animation-delay: 6.0s; }
+
+@keyframes fadeInP {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- KODE UNTUK ANIMASI HATI --- */
+
+#heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Biar gak bisa diklik */
+    overflow: hidden;
+    z-index: 0; /* Taruh di paling belakang */
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px; /* Mulai dari bawah layar */
+    font-size: 20px; /* Ukuran default */
+    opacity: 0.5;
+    animation: floatUp 8s linear infinite; /* Animasi melayang */
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateX(15px); /* Bergerak ke kiri/kanan sedikit */
+    }
+    100% {
+        transform: translateY(-110vh) translateX(-15px);
+        opacity: 0;
+    }
+}
+
+/* --- [BARU] STYLING UNTUK FOOTER --- 
+*/
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.4); /* Dibuat subtle/samar */
+    z-index: 20; /* Di atas segalanya */
+    pointer-events: none; /* Biar gak ganggu klik tombol/input */
+}
